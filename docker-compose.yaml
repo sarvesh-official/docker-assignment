@@ -1,0 +1,33 @@
+version: '3.8'
+
+
+services:
+  backend:
+    build: flaskp
+    hostname: backend-host
+    volumes:
+      - ./flaskp:/app
+    ports:
+      - "5000:5000"
+    networks:
+      - docker-assignment-network
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_ENV=development
+
+  frontend:
+    build: client
+    hostname: frontend-host
+    volumes:
+      - ./client:/app
+    environment:
+      - BACKEND_URL=http://backend-host:5000
+    ports:
+      - "3000:3000"
+    links:
+      - backend
+    networks:
+      - docker-assignment-network
+
+networks:
+  docker-assignment-network:
